@@ -315,8 +315,17 @@ nav a:hover {
 
 .project-card {
     display: flex;
-    margin-bottom: 60px;
     align-items: center;
+    gap: 30px;
+    width: 88%;
+    height: 430px;
+    margin: 0 auto;
+    background-color: #fff;
+    border: 1px solid #fde4c0;
+    border-radius: 25px;
+    padding: 25px;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
 .project-card:last-child {
@@ -324,19 +333,27 @@ nav a:hover {
 }
 
 .project-image-wrapper {
-    flex: 1;
+    flex: 0 0 46%;
+    width: 46%;
+    height: 100%;
     position: relative;
-    padding: 30px; 
+
+    padding: 15px;
     background-color: #f9e1b8;
-    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.15);
     border-radius: 20px;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
     overflow: hidden;
 }
 
 .project-image-wrapper img {
-    display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: contain;
+    display: block;
     border-radius: 15px;
     filter: brightness(0.9);
 }
@@ -357,10 +374,14 @@ nav a:hover {
 
 .project-details {
     flex: 1;
-    padding: 30px 40px;
+    min-width: 0;
+    height: 100%;
+    padding: 15px 20px;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
+    box-sizing: border-box;
 }
 
 .project-details .project-category {
@@ -552,13 +573,7 @@ nav a:hover {
     border: 1px solid #fde4c0;
     border-radius: 25px;
     padding: 35px 40px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.experience-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
 }
 
 .experience-header {
@@ -664,6 +679,108 @@ nav a:hover {
     font-weight: 600;
 }
 
+/* 3D COVERFLOW CAROUSEL */
+.coverflow {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    /* margin: 40px auto 0; */
+    perspective: 1200px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.coverflow-track {
+    position: relative;
+    width: 100%;
+    overflow: visible;
+}
+
+.coverflow-slide {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 85%;
+    margin: 0;
+    box-sizing: border-box;
+
+    transform:
+        translateX(calc(-50% + var(--slide-x, 0%)))
+        scale(var(--slide-scale, 1));
+
+    opacity: var(--slide-opacity, 0);
+    filter: grayscale(var(--slide-gray, 0));
+    z-index: var(--slide-z, 1);
+
+    transition:
+        transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1),
+        opacity 0.65s ease,
+        filter 0.65s ease;
+
+    transform-origin: center center;
+}
+
+.coverflow-slide.active {
+    pointer-events: auto;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+.coverflow-slide:not(.active) {
+    pointer-events: none;
+    opacity: 0.55;
+}
+
+.coverflow-slide.experience-card {
+    width: 72%;
+}
+
+.coverflow-slide.project-card {
+    margin-bottom: 0;
+}
+
+.coverflow-controls {
+    position:absolute;
+    top:50%;
+    left:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transform:translateY(-50%);
+    padding:0 5px;
+    box-sizing:border-box;
+    z-index:10;
+    pointer-events:none;
+}
+
+.coverflow-btn {
+    width:45px;
+    height:45px;
+    border:1px solid #f4c58e;
+    border-radius:50%;
+    background:#fff;
+    color:#c46215;
+    font-size:1.1rem;
+    cursor:pointer;
+    transition:all .3s ease;
+    pointer-events:auto;
+    box-shadow:0 3px 10px rgba(0,0,0,.12);
+}
+
+.coverflow-btn:hover {
+    background-image:linear-gradient(to right,#fe9901,#fb2d36);
+    color:white;
+    border-color:transparent;
+    transform:scale(1.1);
+}
+
+.coverflow-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+}
+
 @media (max-width: 992px) {
     h1 {
         line-height: 1.2;
@@ -693,11 +810,23 @@ nav a:hover {
     }
 
     .project-card {
+        height: 600px;
         flex-direction: column;
-        gap: 20px;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .project-image-wrapper {
+        flex: none;
+        width: 100%;
+        height: 260px;
     }
 
     .project-details {
+        width: 100%;
+        height: auto;
+        flex: 1;
+        padding: 10px;
         text-align: center;
     }
 
@@ -713,9 +842,17 @@ nav a:hover {
         justify-content: center;
     }
 
-    .project-image-wrapper img {
+    /* .project-image-wrapper img {
         width: 600px;
         height: auto;
+    } */
+
+    .project-image-wrapper img {
+        width: 80%;
+        max-width: 90%;
+        height: auto;
+        display: block;
+        border-radius: 15px;
     }
 
     .home-buttons a {
@@ -831,31 +968,35 @@ nav a:hover {
   }
 
   .project-card {
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    overflow: hidden;
-  }
+        width: 88%;
+        height: 570px;
+        padding: 15px;
+        gap: 10px;
+    }
 
-  .project-image-wrapper {
-    width: 100%;
-    padding: 10px;
-    box-sizing: border-box;
-  }
+    .project-image-wrapper {
+        height: 200px;
+        padding: 10px;
+    }
 
+    .project-details {
+        padding: 5px;
+    }
+
+    .project-details h3 {
+        font-size: 1.5rem;
+    }
+
+    .project-details p {
+        font-size: 0.9rem;
+    }
+  
   .project-image-wrapper img {
-    width: 100%;
-    max-width: 100%;
+    width: 90%;
+    max-width: 90%;
     height: auto;
     display: block;
     border-radius: 15px;
-  }
-
-  .project-details {
-    width: 100%;
-    padding: 10px 15px;
-    text-align: center;
-    box-sizing: border-box;
   }
 
   .tech-stack {
@@ -936,6 +1077,31 @@ nav a:hover {
         font-size: 0.85rem;
         padding: 7px 11px;
     }
+
+      .coverflow {
+      width: 100%;
+      margin-top: 25px;
+      overflow: hidden;
+  }
+
+  .coverflow-slide {
+      width: 88%;
+  }
+
+  .coverflow-slide.experience-card {
+      width: 85%;
+  }
+
+  .coverflow-controls {
+      margin-top: 20px;
+      gap: 20px;
+  }
+
+  .coverflow-btn {
+      width: 38px;
+      height: 38px;
+      font-size: 0.9rem;
+  }
 }
 
 /* animasi daun */
