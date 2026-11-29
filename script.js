@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function() {
       // RANDOMIZE HORIZ POSITION
       leaf.style.left = Math.random() * homesection.offsetWidth + 'px';
       // RANDOMIZE ANIMATION DURATION (3-8 SEC)
-      leaf.style.animationDuration = 8 + 's';
+      leaf.style.animationDuration = 3 + Math.random() * 5 + 's';
       // RANDOMIZE SIZE (20-50PX)
       leaf.style.fontSize = 20 + Math.random() * 30 + 'px';
 
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', function() {
     return rect.top < window.innerHeight && rect.bottom > 0
   }
 
-  // CREATE NEW LEAF EVERY 500MS
+  // CREATE NEW LEAF EVERY 2000MS
   const leafInterval = setInterval(() => {
     if(isHomeVisible()) {
       createLeaf();
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   window.addEventListener('scroll', () => {
     if(!isHomeVisible()) {
-      document.querySelectorAll('.leaf').forEach(leaf => leaf.remove);
+      document.querySelectorAll('.leaf').forEach(leaf => leaf.remove());
     }
   })
 
